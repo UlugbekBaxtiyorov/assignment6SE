@@ -1,0 +1,24 @@
+# Dockerfile for Transcript Manager Client
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies
+RUN npm install
+
+# Copy source files
+COPY . .
+
+# Compile TypeScript
+RUN npx tsc
+
+# Set environment variables for client
+ENV PORT=4001
+ENV SERVER_HOST=server
+
+# Run the client
+CMD ["npm", "run", "client"]
+

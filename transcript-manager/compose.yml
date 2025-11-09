@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    container_name: transcript-server
+    ports:
+      - "4001:4001"
+    environment:
+      - PORT=4001
+    networks:
+      - transcript-network
+
+  client:
+    build:
+      context: .
+      dockerfile: Dockerfile.client
+    container_name: transcript-client
+    depends_on:
+      - server
+    environment:
+      - PORT=4001
+      - SERVER_HOST=server
+    networks:
+      - transcript-network
+
+networks:
+  transcript-network:
+    driver: bridge
+
